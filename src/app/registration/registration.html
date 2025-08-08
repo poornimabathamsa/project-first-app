@@ -1,0 +1,66 @@
+<div class="flex min-h-screen justify-center items-center bg-gray-50 py-12 px-4">
+  <div class="registration-form max-w-md w-full space-y-8">
+    <div>
+      <h2 class="text-center text-3xl md:text-4xl font-bold text-gray-800">Create your account</h2>
+      <p class="mt-1 text-center text-gray-500">Already Registered? 
+        <a href="#" class="text-green-500 hover:underline">Sign in</a>
+      </p>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="bg-white py-8 px-6 shadow rounded-lg space-y-5">
+
+      <!-- First Name -->
+      <div>
+        <label for="first-name" class="block text-sm font-medium text-gray-700">First Name</label>
+        <input id="first-name" formControlName="firstName" type="text" class="mt-1 w-full px-3 py-2 border rounded focus:outline-none focus:ring-green-500 focus:border-green-500 hover:shadow-lg transition-shadow duration-200"/>
+        <div *ngIf="(f.firstName.touched || submitted) && f.firstName.errors?.required" class="text-red-500 text-sm">
+          First Name is required.
+        </div>
+      </div>
+
+      <!-- Last Name -->
+      <div>
+        <label for="last-name" class="block text-sm font-medium text-gray-700">Last Name</label>
+        <input id="last-name" formControlName="lastName" type="text" class="mt-1 w-full px-3 py-2 border rounded focus:outline-none focus:ring-green-500 focus:border-green-500"/>
+        <div *ngIf="(f.lastName.touched || submitted) && f.lastName.errors?.required" class="text-red-500 text-sm">
+          Last Name is required.
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+        <input id="email" formControlName="email" type="email" class="mt-1 w-full px-3 py-2 border rounded focus:outline-none focus:ring-green-500 focus:border-green-500"/>
+        <div *ngIf="(f.email.touched || submitted)">
+          <div *ngIf="f.email.errors?.required" class="text-red-500 text-sm">Email is required.</div>
+          <div *ngIf="f.email.errors?.email" class="text-red-500 text-sm">Please enter a valid email.</div>
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div>
+        <label for="mobile" class="block text-sm font-medium text-gray-700">Mobile No.</label>
+        <input id="mobile" formControlName="mobile" type="tel" class="mt-1 w-full px-3 py-2 border rounded focus:outline-none focus:ring-green-500 focus:border-green-500"/>
+        <div *ngIf="(f.mobile.touched || submitted)">
+          <div *ngIf="f.mobile.hasError('required')" class="text-red-500 text-sm">Mobile number is required.</div>
+          <div *ngIf="f.mobile.errors?.pattern" class="text-red-500 text-sm">Enter a valid 10‑digit number.</div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input id="password" formControlName="password" type="password" class="mt-1 w-full px-3 py-2 border rounded focus:outline-none focus:ring-green-500 focus:border-green-500"/>
+        <div *ngIf="(f.password.touched || submitted)">
+          <div *ngIf="f.password.hasError('required')" class="text-red-500 text-sm">Password is required.</div>
+          <div *ngIf="f.password.hasError('minlength')" class="text-red-500 text-sm">Minimum 6 characters required.</div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit"  class="w-full py-2 bg-green-500 text-white font-medium rounded hover:bg-green-600 transition">
+        Sign Up
+      </button>
+    </form>
+  </div>
+</div>

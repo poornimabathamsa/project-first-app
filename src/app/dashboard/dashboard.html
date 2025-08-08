@@ -1,0 +1,52 @@
+<nav class="fixed w-full bg-blue-400 z-50 transition-shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <!-- Logout on the Left -->
+    <div class="order-1">
+      <a href="/" class="text-xl font-bold text-white">MyLogo</a>
+
+    </div>
+
+    <!-- Links Centered -->
+    <div class="order-2 flex space-x-6">
+      <a href="#" class="text-xl text-white hover:text-green-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500">Home</a>
+      <a href="/about" class="text-xl text-white hover:text-green-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500">About</a>
+      <a href="#" class="text-xl text-white hover:text-green-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500">Contact</a>
+    </div>
+
+    <!-- Logo on the Right -->
+    <div class="order-3">
+       <a href="/" class="text-xl text-white hover:text-green-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500">
+        Logout
+      </a>
+    </div>
+
+    <!-- Mobile menu button for small screens -->
+    <div class="md:hidden absolute right-4">
+      <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add mobile menu div below if needed -->
+</nav>
+
+
+    <script>
+        // JavaScript to toggle mobile menu visibility
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // JavaScript to add shadow when scrolling
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 0) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
